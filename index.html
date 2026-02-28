@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Harshitha!</title>
+    <style>
+        /* =========================================
+           CSS STYLES - Cute, Trendy, & Clean
+           ========================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-light: #fdf2f8; /* Very soft pink/white */
+            --bg-dark: #1f1a24; /* Dark for 'lights off' */
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --btn-bg: #ec4899; /* Cute pink */
+            --btn-hover: #db2777;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background-color 1s ease;
+        }
+
+        /* Floating Stars Background */
+        .stars-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23fbcfe8"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') repeat;
+            background-size: 60px 60px;
+            animation: floatStars 30s linear infinite;
+        }
+
+        @keyframes floatStars {
+            from { background-position: 0 0; }
+            to { background-position: 200px 200px; }
+        }
+
+        /* Container & Screens */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        h1 { font-size: 26px; color: var(--btn-bg); margin-bottom: 10px; }
+        h2 { font-size: 20px; color: var(--text-main); margin-bottom: 20px; }
+        p { font-size: 15px; color: #64748b; margin-bottom: 20px; }
+
+        /* Buttons */
+        .btn {
+            background: var(--btn-bg);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid #cbd5e1;
+            box-shadow: none;
+        }
+
+        /* Interactive Stage Elements */
+        .hidden { display: none !important; }
+        
+        #stage-elements {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 200px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .bunting { font-size: 40px; margin-bottom: 10px; animation: dropIn 1s ease; }
+        .cake { font-size: 90px; margin: 10px 0; animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .balloons { font-size: 50px; margin: 10px 0; animation: floatUp 3s ease-in-out infinite alternate; }
+
+        @keyframes dropIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes floatUp { from { transform: translateY(10px); } to { transform: translateY(-15px); } }
+
+        /* Envelope / Letter */
+        .envelope {
+            background: #f43f5e;
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope:hover { transform: scale(1.02); }
+
+        .letter-paper {
+            background: #fffdf8;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid #f1f5f9;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+        }
+
+        /* Locked Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .locked-photo {
+            background: #e2e8f0;
+            border-radius: 12px;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 13px;
+            border: 2px dashed #cbd5e1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .locked-photo:hover {
+            background: #cbd5e1;
+            color: #334155;
+        }
+
+        .lock-icon { font-size: 28px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <div class="container">
+        
+        <div id="screen1" class="screen active">
+            <h1>Happy Birthday Harshitha 🎂</h1>
+            <p>Your personalized surprise awaits ✨</p>
+            <p>🎁 It's Your Birthday! 🎁</p>
+            <p>Ready for your surprise? Something magical is about to unfold.</p>
+            <button class="btn" onclick="nextScreen('screen2')">✨ Let's Celebrate</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <div class="card">
+                <h1 style="font-size: 40px;">✨</h1>
+                <h2>It's Your Special Day Yeyey!</h2>
+                <button class="btn" onclick="nextScreen('screen3')">Next</button>
+            </div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <div class="card">
+                <h2>Do you wanna see what I made??</h2>
+                <button class="btn" onclick="nextScreen('screen4')">Yes! 🎈</button>
+                <button class="btn btn-outline" id="no-btn" onmouseover="dodgeButton()" onclick="alert('You really have to click Yes! 😉')">No</button>
+            </div>
+        </div>
+
+        <div id="screen4" class="screen">
+            <div class="card">
+                <h2>Have a look at it, Madam Jiii</h2>
+                <button class="btn" onclick="setupStage()">Let's Go! ✨</button>
+            </div>
+        </div>
+
+        <div id="screen5" class="screen">
+            <h2 id="stage-title" style="color: white;">Let's Celebrate! 🎉</h2>
+            
+            <div id="stage-elements">
+                <div id="bunting-img" class="bunting hidden">🎊🎉🎊🎉🎊🎉</div>
+                <div id="cake-img" class="cake hidden">🎂</div>
+                <div id="balloons-img" class="balloons hidden">🎈🎈🎈🎈🎈</div>
+            </div>
+
+            <button id="stage-btn" class="btn" onclick="advanceStage()">Turn On The Lights</button>
+        </div>
+
+        <div id="screen6" class="screen">
+            <div id="envelope-wrapper" class="envelope" onclick="openLetter()">
+                <h2 style="color: white; margin: 0;">💌 A Message For You</h2>
+                <p style="color: #ffe4e6; margin-top: 5px;">Click to Open</p>
+            </div>
+            
+            <div id="letter-content" class="card letter-paper hidden">
+                <h2 style="color: var(--btn-bg);">Dear Harshitha,</h2>
+                <p>Wishing you the happiest of birthdays! May this year bring you endless success, great moments, and everything you are hoping for.</p>
+                <p>Keep smiling and have a truly fantastic day today!</p>
+                <h3 style="color: var(--text-main); text-align: right; margin-top: 30px;">- Vaseem</h3>
+                <center><button class="btn" onclick="nextScreen('screen7')" style="margin-top: 20px;">Next 📸</button></center>
+            </div>
+        </div>
+
+        <div id="screen7" class="screen">
+            <h2>📸 Memories 📸</h2>
+            <p>Some things are meant for later...</p>
+            <div class="gallery">
+                <div class="locked-photo">
+                    <div class="lock-icon">🔒</div>
+                    <div>Still Not Unlocked</div>
+                </div>
+                <div class="locked-photo">
+                    <div class="lock-icon">🔒</div>
+                    <div>Still Not Unlocked</div>
+                </div>
+                <div class="locked-photo">
+                    <div class="lock-icon">🔒</div>
+                    <div>Still Not Unlocked</div>
+                </div>
+                <div class="locked-photo">
+                    <div class="lock-icon">🔒</div>
+                    <div>Still Not Unlocked</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 40px; color: var(--text-main); font-weight: 400;">Happy Birthday once again! 🌟</h3>
+        </div>
+
+    </div>
+
+    <script>
+        // Move between screens
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Make the "No" button run away (just for fun)
+        function dodgeButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * 100 - 50;
+            const y = Math.random() * 100 - 50;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Setup the dark room for the interactive stage
+        function setupStage() {
+            nextScreen('screen5');
+            document.body.style.backgroundColor = 'var(--bg-dark)';
+            document.querySelector('.stars-bg').style.opacity = '0.1';
+        }
+
+        // Logic for the interactive stage (Lights -> Music -> Cake -> Balloons -> Letter)
+        let stageCount = 0;
+        function advanceStage() {
+            const btn = document.getElementById('stage-btn');
+            const title = document.getElementById('stage-title');
+            
+            if (stageCount === 0) {
+                // 1. Turn on lights
+                document.body.style.backgroundColor = 'var(--bg-light)';
+                document.querySelector('.stars-bg').style.opacity = '0.4';
+                title.style.color = 'var(--text-main)';
+                document.getElementById('bunting-img').classList.remove('hidden');
+                btn.innerText = "Play Music 🎵";
+            } 
+            else if (stageCount === 1) {
+                // 2. Play Music & Show Cake
+                btn.innerText = "Decorate 🎈";
+                document.getElementById('cake-img').classList.remove('hidden');
+            }
+            else if (stageCount === 2) {
+                // 3. Fly Balloons
+                btn.innerText = "I Have A Message For You Madam 💌";
+                document.getElementById('balloons-img').classList.remove('hidden');
+            }
+            else if (stageCount === 3) {
+                // 4. Move to Letter Screen
+                nextScreen('screen6');
+            }
+            stageCount++;
+        }
+
+        // Logic for opening the envelope
+        function openLetter() {
+            const envelope = document.getElementById('envelope-wrapper');
+            envelope.innerHTML = "<h2 style='color: white; margin: 0;'>Opening... ✨</h2>";
+            
+            // Wait a moment, hide envelope, show letter
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                document.getElementById('letter-content').classList.remove('hidden');
+            }, 600);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* =========================================
+   style.css - Cute, Trendy, & Clean
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg-light: #fdf2f8; 
+    --bg-dark: #1f1a24; 
+    --card-bg: #ffffff;
+    --text-main: #334155;
+    --btn-bg: #ec4899; 
+    --btn-hover: #db2777;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background-color 1s ease;
+}
+
+/* Floating Stars Background */
+.stars-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23fbcfe8"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') repeat;
+    background-size: 60px 60px;
+    animation: floatStars 30s linear infinite;
+}
+
+@keyframes floatStars {
+    from { background-position: 0 0; }
+    to { background-position: 200px 200px; }
+}
+
+/* Container & Screens */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    width: 90%;
+    max-width: 450px;
+}
+
+h1 { font-size: 26px; color: var(--btn-bg); margin-bottom: 10px; }
+h2 { font-size: 20px; color: var(--text-main); margin-bottom: 20px; }
+p { font-size: 15px; color: #64748b; margin-bottom: 20px; }
+
+/* Buttons */
+.btn {
+    background: var(--btn-bg);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 8px;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 2px solid #cbd5e1;
+    box-shadow: none;
+}
+
+/* Interactive Stage Elements */
+.hidden { display: none !important; }
+
+#stage-elements {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 200px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.bunting { font-size: 40px; margin-bottom: 10px; animation: dropIn 1s ease; }
+.cake { font-size: 90px; margin: 10px 0; animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.balloons { font-size: 50px; margin: 10px 0; animation: floatUp 3s ease-in-out infinite alternate; }
+
+@keyframes dropIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes floatUp { from { transform: translateY(10px); } to { transform: translateY(-15px); } }
+
+/* Envelope / Letter */
+.envelope {
+    background: #f43f5e;
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.envelope:hover { transform: scale(1.02); }
+
+.letter-paper {
+    background: #fffdf8;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    border: 1px solid #f1f5f9;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+}
+
+/* Locked Gallery Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.locked-photo {
+    background: #e2e8f0;
+    border-radius: 12px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 13px;
+    border: 2px dashed #cbd5e1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.locked-photo:hover {
+    background: #cbd5e1;
+    color: #334155;
+}
+
+.lock-icon { font-size: 28px; margin-bottom: 8px; }
